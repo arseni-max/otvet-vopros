@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Вопрос — Ответ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        }
+        .screen {
+            min-height: 100dvh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .hidden {
+            display: none;
+        }
+        .site-title {
+            font-size: 1.1rem;
+            color: #666666;
+            margin-bottom: 25px;
+        }
+        .question-text {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 500px;
+        }
+        td {
+            border: 2px solid #000000;
+            width: 50%;
+        }
+        label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 10px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        label:active {
+            background-color: #eaeaea;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            accent-color: #000000;
+        }
+        .result {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-top: 25px;
+            min-height: 30px;
+        }
+        .send-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 18px 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: #000000;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .question-text {
+                font-size: 1.7rem;
+            }
+            label {
+                padding: 16px 8px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Вопрос 1 -->
+    <div id="box1" class="screen">
+        <div class="site-title">Вопрос — Ответ</div>
+        <div class="question-text">1. Как тебя зовут?</div>
+        <table>
+            <tr>
+                <td><label><input type="radio" name="q1" onclick="answer(1, 'Настя', 'r1', true, 'box2')"> Настя</label></td>
+                <td><label><input type="radio" name="q1" onclick="answer(1, 'Алиса', 'r1', false, 'box2')"> Алиса</label></td>
+            </tr>
+        </table>
+        <div id="r1" class="result"></div>
+    </div>
+
+    <!-- Вопрос 2 -->
+    <div id="box2" class="screen hidden">
+        <div class="site-title">Вопрос — Ответ</div>
+        <div class="question-text">2. Сколько тебе лет?</div>
+        <table>
+            <tr>
+                <td><label><input type="radio" name="q2" onclick="answer(2, '12', 'r2', true, 'box3')"> 12</label></td>
+                <td><label><input type="radio" name="q2" onclick="answer(2, '40', 'r2', false, 'box3')"> 40</label></td>
+            </tr>
+        </table>
+        <div id="r2" class="result"></div>
+    </div>
+
+    <!-- Вопрос 3 -->
+    <div id="box3" class="screen hidden">
+        <div class="site-title">Вопрос — Ответ</div>
+        <div class="question-text">3. В каком ты классе?</div>
+        <table>
+            <tr>
+                <td><label><input type="radio" name="q3" onclick="answer(3, 'а', 'r3', false, 'box4')"> а</label></td>
+                <td><label><input type="radio" name="q3" onclick="answer(3, 'б', 'r3', false, 'box4')"> б</label></td>
+            </tr>
+            <tr>
+                <td><label><input type="radio" name="q3" onclick="answer(3, 'в', 'r3', true, 'box4')"> в</label></td>
+                <td><label><input type="radio" name="q3" onclick="answer(3, 'г', 'r3', false, 'box4')"> г</label></td>
+            </tr>
+        </table>
+        <div id="r3" class="result"></div>
+    </div>
+
+    <!-- Вопрос 4 -->
+    <div id="box4" class="screen hidden">
+        <div class="site-title">Вопрос — Ответ</div>
+        <div class="question-text">4. Ты живешь в доме?</div>
+        <table>
+            <tr>
+                <td><label><input type="radio" name="q4" onclick="answer(4, 'Да', 'r4', true, 'box5')"> Да</label></td>
+                <td><label><input type="radio" name="q4" onclick="answer(4, 'Нет', 'r4', false, 'box5')"> Нет</label></td>
+            </tr>
+        </table>
+        <div id="r4" class="result"></div>
+    </div>
+
+    <!-- Вопрос 5 -->
+    <div id="box5" class="screen hidden">
+        <div class="site-title">Вопрос — Ответ</div>
+        <div class="question-text">5. Есть ли у тебя брат?</div>
+        <table>
+            <tr>
+                <td><label><input type="radio" name="q5" onclick="answer(5, 'Да', 'r5', true, 'box6')"> Да</label></td>
+                <td><label><input type="radio" name="q5" onclick="answer(5, 'Нет', 'r5', false, 'box6')"> Нет</label></td>
+            </tr>
+        </table>
+        <div id="r5" class="result"></div>
+    </div>
+
+    <!-- Вопрос 6 -->
+    <div id="box6" class="screen hidden">
+        <div class="site-title">Вопрос — Ответ</div>
+        <div class="question-text">6. Куришь ли ты?</div>
+        <table>
+            <tr>
+                <td><label><input type="radio" name="q6" onclick="answer(6, 'Нет', 'r6', false, 'box7')"> Нет</label></td>
+                <td><label><input type="radio" name="q6" onclick="answer(6, 'Да', 'r6', true, 'box7')"> Да</label></td>
+            </tr>
+            <tr>
+                <td><label><input type="radio" name="q6" onclick="answer(6, 'Не знаю', 'r6', false, 'box7')"> Не знаю</label></td>
+                <td><label><input type="radio" name="q6" onclick="answer(6, 'Чуть-чуть', 'r6', true, 'box7')"> Чуть-чуть</label></td>
+            </tr>
+        </table>
+        <div id="r6" class="result"></div>
+    </div>
+
+    <!-- Вопрос 7 -->
+    <div id="box7" class="screen hidden">
+        <div class="site-title">Вопрос — Ответ</div>
+        <div class="question-text">7. Будешь со мной встречаться?</div>
+        <table>
+            <tr>
+                <td><label><input type="radio" name="q7" onclick="answer(7, 'Да', 'r7', true, 'finish', true)"> Да</label></td>
+                <td><label><input type="radio" name="q7" onclick="answer(7, 'Нет', 'r7', true, 'finish', true)"> Нет</label></td>
+            </tr>
+            <tr>
+                <td colspan="2"><label><input type="radio" name="q7" onclick="answer(7, 'Подумаю', 'r7', true, 'finish', true)"> Подумаю</label></td>
+            </tr>
+        </table>
+        <div id="r7" class="result"></div>
+    </div>
+
+    <!-- Финальный экран -->
+    <div id="finish" class="screen hidden">
+        <div class="site-title">Вопрос — Ответ</div>
+        <div class="question-text">Тест пройден!</div>
+        <button class="send-btn" onclick="sendAnswers()">Отправить ответы мне</button>
+    </div>
+
+    <script>
+        const log = [];
+
+        function answer(qNum, choiceText, resultId, isCorrect, nextBoxId, isFinalQuestion = false) {
+            log.push(`Вопрос ${qNum}: ${choiceText}`);
+
+            const el = document.getElementById(resultId);
+            if (isFinalQuestion) {
+                el.textContent = "Ответ записан!";
+                el.style.color = "black";
+            } else if (isCorrect) {
+                el.textContent = "Правильно!";
+                el.style.color = "green";
+            } else {
+                el.textContent = "Неправильно!";
+                el.style.color = "red";
+            }
+
+            if (isCorrect && nextBoxId) {
+                const nextBox = document.getElementById(nextBoxId);
+                nextBox.classList.remove('hidden');
+                setTimeout(() => {
+                    nextBox.scrollIntoView({ behavior: 'smooth' });
+                }, 600);
+            }
+        }
+
+        function sendAnswers() {
+            const text = "Результаты теста:\n" + log.join("\n");
+            const username = "moneyziro";
+            window.location.href = `https://t.me{username}?text=${encodeURIComponent(text)}`;
+        }
+    </script>
+
+</body>
+</html>
